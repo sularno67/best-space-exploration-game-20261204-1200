@@ -1,0 +1,81 @@
+/* Starlight Drift — interface. One job: the page frame, HUD bar, discovery
+   log panel, toast and overlay. Dark glass panels over the starfield. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; background: #02030a; }
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #e8eefc;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+#frame { position: relative; width: 1280px; height: 800px; }
+#game { display: block; width: 1280px; height: 800px; background: #05070f; cursor: crosshair; }
+
+#hud {
+  position: absolute; top: 0; left: 0; right: 0;
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 14px;
+  background: linear-gradient(180deg, rgba(3, 6, 16, 0.92), rgba(3, 6, 16, 0.55) 80%, transparent);
+  pointer-events: none;
+  font-size: 13px;
+}
+.hud-left { display: flex; gap: 18px; align-items: baseline; }
+.hud-title { font-weight: 800; letter-spacing: 2px; color: #ffd97a; font-size: 15px; }
+.hud-stat { font-variant-numeric: tabular-nums; font-weight: 600; color: #cfe0ff; }
+.hud-objective { color: #9fb2d8; font-style: italic; }
+
+#log-panel {
+  position: absolute; right: 12px; top: 52px; width: 268px;
+  background: rgba(4, 8, 20, 0.78);
+  border: 1px solid rgba(140, 170, 230, 0.35);
+  border-radius: 8px;
+  padding: 10px 12px;
+  pointer-events: none;
+}
+.log-title { font-size: 11px; letter-spacing: 2px; color: #ffd97a; font-weight: 700; margin-bottom: 6px; }
+#log-list { list-style: none; }
+#log-list li {
+  font-size: 12px; line-height: 1.45; color: #c9d6f2;
+  padding: 3px 0; border-top: 1px solid rgba(140, 170, 230, 0.14);
+}
+#log-list li.log-find { color: #8fe6a8; }
+#log-list li.log-warn { color: #ff9a8a; }
+#log-list li.log-gold { color: #ffd97a; }
+
+#toast {
+  position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%);
+  background: rgba(4, 10, 24, 0.9);
+  border: 1px solid rgba(140, 170, 230, 0.5);
+  border-radius: 20px; padding: 8px 18px;
+  font-size: 14px; font-weight: 600; color: #e8eefc;
+  opacity: 0; transition: opacity 0.25s; pointer-events: none;
+  white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+
+#overlay {
+  position: absolute; inset: 0; display: none;
+  align-items: center; justify-content: center;
+  background: rgba(2, 4, 12, 0.72);
+  text-align: center;
+}
+#overlay .panel {
+  max-width: 620px; padding: 34px 40px;
+  background: rgba(6, 10, 26, 0.92);
+  border: 1px solid rgba(255, 217, 122, 0.45);
+  border-radius: 12px;
+}
+#overlay h1 { font-size: 34px; letter-spacing: 4px; color: #ffd97a; margin-bottom: 8px; }
+#overlay h2 { font-size: 22px; color: #e8eefc; margin-bottom: 10px; }
+#overlay p { font-size: 14px; line-height: 1.6; color: #b9c8e8; margin-bottom: 10px; }
+#overlay .keys { font-size: 13px; color: #8fe6a8; }
+#overlay .big { font-size: 18px; color: #ffd97a; font-weight: 700; }
+
+#help {
+  position: absolute; left: 14px; bottom: 10px;
+  font-size: 12px; color: rgba(200, 214, 242, 0.75);
+  text-shadow: 0 1px 2px #000;
+  pointer-events: none;
+}

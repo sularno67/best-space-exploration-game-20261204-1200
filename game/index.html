@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starlight Drift — a deep-space survey</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="frame">
+  <canvas id="game" width="1280" height="800"></canvas>
+  <div id="hud">
+    <div class="hud-left">
+      <span class="hud-title">STARLIGHT DRIFT</span>
+      <span id="hud-fuel" class="hud-stat">FUEL 100%</span>
+      <span id="hud-time" class="hud-stat">SOL 1 · 06:00</span>
+      <span id="hud-credits" class="hud-stat">CREDITS 0</span>
+      <span id="hud-chart" class="hud-stat">CHARTED 0/7</span>
+    </div>
+    <div class="hud-right">
+      <span id="hud-objective" class="hud-objective">Chart all 7 worlds, then reach the Veil Anomaly.</span>
+    </div>
+  </div>
+  <div id="log-panel">
+    <div class="log-title">DISCOVERY LOG</div>
+    <ul id="log-list"></ul>
+  </div>
+  <div id="toast"></div>
+  <div id="overlay"></div>
+  <div id="help">WASD / arrows — thrust &nbsp;·&nbsp; click — set course &nbsp;·&nbsp; E — scan / dock &nbsp;·&nbsp; R — restart &nbsp;·&nbsp; M — mute</div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
